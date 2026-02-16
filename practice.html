@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<style>
+    .cn {
+    width: 100%;
+    height: auto;
+    border: 2px solid rgb(248, 247, 247);
+    border-radius: 9px;
+
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 50vh;
+        background-color: gray;
+    }
+
+    h1 {
+        text-align: center;
+        background-color: blue;
+        height: 60px;
+        position: relative;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .btn {
+        color: white;
+        background-color: blue;
+    }
+
+    .btn:hover {
+        background-color: blue;
+        color: white;
+    }
+
+    .box {
+        width: 296px;
+        height: 100%;
+        border-radius: 8px;
+        border: 2px solid white;
+        background-color: white;
+        position: relative;
+        left: 12px;
+    }
+</style>
+
+<body>
+    <div class="cn">
+        <h1>To-Do App</h1>
+        <input type="text" class="mt-4 ms-2 rounded int mb-4">
+        <button class="btn btn-md">Add Task</button>
+    </div>
+    <script>
+        const btn = document.querySelector(".btn");
+        const cn = document.querySelector(".cn");
+        const int = document.querySelector(".int")
+        const bd=document.querySelector(".cnt")
+        btn.addEventListener("click", () => {
+           let abc = int.value
+            const newEle = document.createElement('h3');
+            newEle.classList.add("box")
+            cn.append(newEle);
+            newEle.innerHTML = abc
+            int.value=""
+        })
+    </script>
+</body>
+
+</html>

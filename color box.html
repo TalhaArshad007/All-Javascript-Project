@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .cn{
+        display: flex;
+        flex-wrap: wrap;
+        width: 160px;
+        height: 620px;
+        flex-direction: column;
+        
+    }
+    .square{
+        width: 20px;
+        display: flex;
+        height: 20px;
+        border: 2px solid black;
+        margin: 2px;
+        /* background-color: rgba(114, 107, 107, 0.377); */
+        position: relative;
+        transition: 5s ease;
+    }
+    .square:hover{
+        transition-duration: 0s;
+    }
+    body{
+       background-color: black;
+       display: flex;
+       justify-content: center;
+       position: relative;
+       left: -14vw;
+    }
+
+</style>
+<body>
+
+    <div class="cn">
+       
+    </div>
+    
+    <script>
+        const cn=document.querySelector(".cn");
+        const no_of_square=418;
+        const color=["red","blue","yellow","pink","violet","purple","gray"];
+
+        const rand=()=>{
+            return color[Math.floor(Math.random()*color.length)]
+        }
+
+        const set=(ele)=>{
+            ele.style.backgroundColor=rand(color)
+        }
+
+        const un=(ele)=>{
+            ele.style.backgroundColor=""
+        }
+
+
+
+        const fn=()=>{
+            for (let i = 0; i <no_of_square; i++) {
+               let add=document.createElement("div");
+              add.classList.add("square");
+            //   add.style.backgroundColor=rand(color)
+              cn.append(add)
+
+              add.addEventListener("mouseover",()=>{
+                set(add)
+              })
+              add.addEventListener("mouseout",()=>{
+                un(add)
+              })
+            }
+
+
+        }
+
+        fn()
+
+        
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+    }
+
+    .cn {
+        display: flex;
+    }
+
+    .bx {
+        width: 230px;
+        height: 120px;
+        border: 2px solid;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 22px;
+    }
+
+    .plus {
+        font-size: 33px;
+        font-weight: 600;
+    }
+
+    .main {
+        display: flex;
+    }
+
+    .data {
+        font-size: 33px;
+        font-weight: 600;
+
+    }
+    .y{
+        background-color: yellow;
+    }
+</style>
+
+<body class="bg-dark text-white">
+    <div class="cn">
+        <div class="bx">
+            <div class="main">
+                <div class="data" data-tr="1000"></div>
+                <div class="plus">+</div>
+            </div>
+        </div>
+
+
+
+        <div class="bx">
+            <div class="main">
+                <div class="data" data-tr="1000"></div>
+                <div class="plus">+</div>
+            </div>
+        </div>
+
+
+        <div class="bx">
+            <div class="main">
+                <div class="data" data-tr="1000"></div>
+                <div class="plus">+</div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+        const data = document.querySelectorAll(".data");
+        const bx=document.querySelector(".bx")
+        data.forEach(val => {
+            let tr = val.getAttribute("data-tr");
+            let num = 0
+            const fn = () => {
+                if (num < tr) {
+                    num++;
+                    val.innerHTML = num
+                    setInterval(fn,300)
+                }
+            }
+            fn()
+            
+        })
+        </script>
+</body>
+
+</html>

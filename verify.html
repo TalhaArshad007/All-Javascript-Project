@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .cn{
+        width: 830px;
+        border: 2px solid wheat;
+        height: 300px;
+        text-align: center;
+        border-radius: 9px;
+    }
+   h1{
+    text-align: center;
+    color: white;
+   }
+    .bx{
+        width: 33px;
+        height: 40px;
+        position: relative;
+        top: 70px;
+        margin: 0px 8px;
+        text-align: center;
+        font-size: 28px;
+    }
+    body{
+        display: flex;
+        justify-content: center;
+        background-color: black;
+    }
+    .bx:valid{
+     box-shadow: 0px 0px 26px rgb(2, 248, 2);
+    }
+    .bx::-webkit-outer-spin-button,
+    .bx::-webkit-inner-spin-button{
+        -webkit-appearance: none;
+    }
+    .bg{
+        background-color: yellow;
+    }
+
+</style>
+<body>
+    <div class="cn">
+        <h1>Verify number</h1>
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+       <input type="number" class="bx" placeholder="0" min="0" max="9" required> 
+    </div>
+
+
+    <script>
+        const bx=document.querySelectorAll(".bx");
+        bx.forEach((val,idx)=>{
+            bx[0].focus();
+            val.addEventListener(("keydown"),(e)=>{
+                bx[idx].value=""
+                if(e.key>=0 &&e.key<=9){
+                    setTimeout(()=> bx[idx+1].focus(),10)
+                }else if(e.key==="Backspace"){
+                    setTimeout(()=> bx[idx-1].focus(),10)
+                }
+            })
+        })
+        
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+<!-- const allFilled = [...dt].every(input => input.value.trim() !== ""); -->

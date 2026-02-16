@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<style>
+    .cn{
+        width: 300px;
+        height: 260px;
+        border: 2px solid white;
+        border-radius: 8px;
+    }
+    body{
+        display: flex;
+        justify-content: center;
+    }
+    .st{
+        background-color: blue;
+        height: 50px;
+        border-radius: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .fn{
+        font-size: 52px;
+    }
+    .btn{
+        margin: 0 3px;
+        background-color: blue;
+        color: white;
+    }
+    .btn:hover{
+        background-color: blue;
+    }
+    .stp:hover{
+        background-color: red;
+    }
+    .rd{
+        background-color: red;
+    }
+
+</style>
+<body class="bg-dark text-white">
+
+    <div class="cn">
+        <div class="head">
+            <h1 class="st">Stop Watch</h1>
+        </div>
+        <div class="display mt-5 text-center">
+            <h1 class="fn">00:00:00</h1>
+        </div>
+        <div class="all mt-5 text-center">
+            <button class="btn btn-primary str">Start</button>
+            <button class="btn btn-primary stp ">Stop</button>
+            <button class="btn btn-primary res">Reset</button>
+        </div>
+    </div>
+  
+    
+
+
+
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+        const display=document.querySelector(".fn");
+        const str=document.querySelector(".str");
+        const stp=document.querySelector(".stp");
+        const res=document.querySelector(".res");
+        let [s,m,h]=[0,0,0];
+        let intr;
+        const sm=()=>{
+            s=parseInt(s);
+            m=parseInt(m);
+            h=parseInt(h)
+            if(s<10){
+                s= "0"+s
+            }
+            if(m<10){
+                m="0"+m
+            }
+            if(h<10){
+                h="0"+h
+            }
+        }
+
+        const fn=()=>{
+            s++;
+            if (s>59) {
+                m++;
+                s=0;
+            }
+            sm()
+            display.innerHTML=`${h}:${m}:${s}`
+        }
+
+        str.addEventListener("click",()=>{
+            clearInterval(intr)
+            stp.classList.remove("rd")
+            intr= setInterval(fn,100)
+        })
+        
+        stp.addEventListener("click",()=>{
+            stp.classList.add("rd")
+            clearInterval(intr)
+        })
+
+        res.addEventListener("click",()=>{
+            display.innerHTML='00:00:00'
+            stp.classList.remove("rd")
+            clearInterval(intr)
+        })
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

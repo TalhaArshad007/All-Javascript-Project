@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<style>
+    .progress{
+        background-color: transparent;
+        border: 2px solid white;
+    }
+    .progress-bar{
+        width: 0;
+        background-color: blue;
+    }
+
+</style>
+<body class="bg-dark">
+    
+    <div class="container mt-5 pt-5">
+        <div class="row">
+            <div class="col-6">
+               <div class="main">
+                <div class="progress">
+                    <div class="progress-bar">25%</div>
+                  </div>
+               </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+        const progress=document.querySelector(".progress");
+        const progress_bar=document.querySelector(".progress-bar");
+
+        window.addEventListener("DOMContentLoaded",()=>{
+            let pr=0;
+            setInterval(() => {
+                if(pr<100){
+                    pr++;
+                    progress_bar.style.width=`${pr}%`
+                    progress_bar.innerHTML=`${pr}%`
+                }
+            }, 100);
+        })
+
+
+
+
+    </script>
+</body>
+</html>

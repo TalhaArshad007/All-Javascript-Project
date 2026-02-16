@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<style>
+    .cn{
+        width: 280px;
+        border-radius: 8px;
+        height: 250px;
+        border: 2px solid white;
+    }
+    body{
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        color: white;
+    }
+    h1{
+        background-color: blueviolet;
+        height: 50px;
+        position: relative;
+        top: -20px;
+        border-radius: 5px;
+    }
+    .display{
+        font-size: 32px;
+        text-align: center;
+        position: relative;
+        top: -18px;
+    }
+    .int{
+        height: 38px;
+        width: 97%;
+        background-color: transparent;
+        border-color: white;
+        color: white;
+        font-size: 28px;
+        text-align: center;
+        outline: transparent;
+    }
+    .b{
+        display: flex;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+
+    }
+
+    button{
+        text-align: center;
+        margin: 12px;
+        height: 32px;
+        color: white;
+        background-color: blueviolet;
+        border-radius: 5px;
+        border: none;
+        margin-top: 32px;
+    }
+</style>
+<body>
+    <div class="cn">
+        <h1>Captcha Generator</h1>
+        <div class="display">AK007#</div>
+        <input type="text" class="int">
+        <div class="b">
+            <button class="s">Submit</button>
+            <button class="r">Reset</button>
+        </div>
+    </div>
+
+
+
+    <script>
+        const display=document.querySelector(".display");
+        const s=document.querySelector(".s");
+        const r=document.querySelector(".r");
+        const int=document.querySelector(".int");
+        const alpha="ABCDEFGHTILASIUDTMOJKDSHHHJWTEUQWPOMVXCuatyugqewydfwdkanvhtyqwqwporwehkfjdsncm816238751267345164 "
+
+        s.addEventListener("click",()=>{
+            if (int.value===display.innerHTML) {
+                alert("Your Captcha Is Matched")
+                int.value=""
+            } else if (int.value==="") {
+                alert("Enter Your Captcha Code")
+            }else{
+                alert("Your Captcha Is Not Matched")
+            }
+        })
+
+        r.addEventListener("click",()=>{
+          display.innerHTML=fn()
+       
+        })
+
+
+        const fn=()=>{
+            captcha_value=''
+            for (let i = 0; i <6; i++) {
+               captcha_value+= alpha[Math.floor(Math.random()*alpha.length)]
+            }
+            return captcha_value
+        }
+
+
+
+
+
+        
+    </script>
+
+
+</body>
+</html>

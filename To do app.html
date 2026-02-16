@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        .cn {
+            width: 300px;
+            height: auto;
+            border: 2px solid white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5); 
+        }
+        body {
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            background-color: blue;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            margin: 0 0 20px 0; 
+        }
+        .btn {
+            color: white;
+            position: relative;
+            top: -4px;
+        }
+        .white {
+            background-color: white;
+            color: black;
+            display: flex;
+            height: 42px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            border-radius: 4px;
+            margin-bottom: 10px; 
+            width: 102%;
+        }
+        .del {
+            cursor: pointer;
+        }
+        .okk{
+            background-color: rgba(2, 2, 247, 0.938);
+            border-radius: 4px;
+            color: white;
+            border-color:rgba(2, 2, 247, 0.938);
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+           position:relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="cn">
+        <h1>To-Do App</h1>
+        <input type="text" class=" mt-5 int" style="width: calc(100% - 80px); height: 34px;">
+        <button class="btn ms-1 add" style="background-color:rgba(2, 2, 247, 0.938); height: 34px; width: 70px;">Add</button>
+    </div>
+
+    <script>
+        const add=document.querySelector(".add");
+        const int=document.querySelector(".int")
+        const cn=document.querySelector(".cn");
+        const okk=document.querySelector(".okk")
+        int.focus()
+        add.addEventListener("click",()=>{
+            let int_val=int.value;
+            if (int_val==="") {
+                alert("Enter Your Value !!")
+            }else{
+               const out=document.createElement("div");
+               out.classList.add("white");
+               out.style.marginTop="22px"
+               out.style.overflowY="scroll"
+              let all= out.innerHTML=int_val+
+              "<button class=okk onClick='removetodo(this)' style:height=100px>delete</button>"
+               cn.append(out)
+                
+               
+            }
+        })
+        const removetodo=(Element)=>{
+            Element.parentNode.remove();
+        }
+        
+    </script>
+</body>
+</html>

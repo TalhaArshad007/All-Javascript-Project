@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .cn{
+        width: 370px;
+        height: 450px;
+        border: 2px solid wheat;
+        border-radius: 8px;
+        text-align: center;
+
+    }
+    body{
+        display: flex;
+        justify-content: center;
+        color: white;
+        background-color: black;
+    }
+    h1{
+        text-align: center;
+        background-color: rgb(2, 250, 2);
+    }
+    .in{
+        position: relative;
+        top: 62px;
+    }
+    .H{
+        position: relative;
+        top: 28px;
+        font-size: 22px;
+    }
+    .W{
+        position: relative;
+        top: 50px;
+        font-size: 22px;
+    }
+
+    .w{
+        position: relative;
+        top: 80px;
+    }
+    .btn{
+        font-size: 16px;
+        background-color: rgb(3, 253, 3);
+        color: white;
+        height: 32px;
+        border-radius: 6px;
+        border-color: rgb(1, 248, 1);
+    }
+    .result{
+        font-size: 24px;
+    }
+     
+</style>
+<body>
+
+    <div class="cn">
+        <h1>BMI Calculator</h1>
+        <label for="" class="lb H">Height</label>
+        <br>
+        <input type="number" class="h in">
+        <br>
+        <br>
+        <br>
+        <label for="" class="lb W">Weight</label>
+        <br>
+        <input type="number" class="w in">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <button class="btn">Answer</button>
+        <br>
+        <br>
+        <br>
+        <div class="result">
+            Your Answer: <span class="bmv"></span>
+        </div>
+    </div>
+    
+
+
+
+    <script>
+        const h=document.querySelector(".h");
+        const w=document.querySelector(".w");
+        const btn=document.querySelector(".btn");
+        const result=document.querySelector(".bmv");
+
+        btn.addEventListener("click",()=>{
+          if(h.value==="" && w.value===""){
+            alert("Enter your amount")
+          }else{
+            let h_value=h.value
+            let w_value=w.value
+            let h_value_m=h.value/100
+            let last=w_value/(h_value_m*h_value_m);
+            result.innerHTML= parseInt(last)
+          }
+        })
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

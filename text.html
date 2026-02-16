@@ -1,0 +1,86 @@
+<!-- <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body>
+    <div class="t">
+
+    </div>
+    
+
+    <script>
+        const td=document.querySelector(".t");
+        const content="I am Talha King ";
+        const content1=" And I am also Developer";
+        const content2=" And I am Talha jutt";
+        let nm=0
+        let current=content1
+        const fn=()=>{
+            td.innerHTML=content+current.substring(0,nm);
+            nm++;
+            if(nm>current.length){
+                nm=0;
+                if(current===content1){
+                    current=content2
+                }else if(content===content2){
+                    current=content1
+                }
+            }
+            setTimeout(fn,100)
+        }
+        fn()
+    </script>
+</body>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+</style>
+<body>
+    
+
+    <div class="cn"></div>
+</body>
+<script>
+    const cn=document.querySelector(".cn");
+    const text="I Am Talha King";
+    const text1=" And I Am Also Developer "
+    const text2=" And I Am Also Talha Jutt"
+
+    let num=0;
+    let content=text1
+
+    const fn=()=>{
+        cn.innerHTML=text+content.substring(0,num);
+        num++
+        if (num>content.length) {
+            num=0;
+            if (content===text1) {
+                content=text2
+            } else if(content===text2){
+                content=text1
+            }
+        }
+        setTimeout(fn,100)
+    }
+    fn()
+
+
+</script>
+</html> 
